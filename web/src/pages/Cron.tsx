@@ -171,7 +171,7 @@ export default function Cron() {
     setFormError(null);
     try {
       const job = await addCronJob({
-        name: formName.trim() || undefined,
+        ...(formName.trim() ? { name: formName.trim() } : {}),
         schedule: formSchedule.trim(),
         command: formCommand.trim(),
       });

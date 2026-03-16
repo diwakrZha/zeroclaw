@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+/*
+ * Piple Theme — Google Workspace aesthetic.
+ * OKLCH + color-mix() tokens. Replaces ZeroClaw dark electric blue.
+ */
+
+@theme {
+  --color-bg-primary:     oklch(99% 0.004 264);
+  --color-bg-secondary:   oklch(97% 0.006 264);
+  --color-bg-card:        oklch(100% 0 0);
+  --color-bg-card-hover:  oklch(98% 0.005 264);
+  --color-bg-input:       oklch(99% 0.003 264);
+  --color-bg-overlay:     oklch(15% 0.02 264 / 0.45);
+
+  --color-border-default: oklch(88% 0.01 264);
+  --color-border-subtle:  oklch(93% 0.006 264);
+  --color-border-focus:   oklch(55% 0.22 270);
+
+  --color-accent:         oklch(55% 0.22 270);
+  --color-accent-hover:   oklch(50% 0.22 270);
+  --color-accent-subtle:  oklch(96% 0.04 270);
+  --color-accent-glow:    oklch(55% 0.22 270 / 0.18);
+
+  --color-text-primary:   oklch(18% 0.01 264);
+  --color-text-secondary: oklch(45% 0.012 264);
+  --color-text-muted:     oklch(62% 0.01 264);
+  --color-text-on-accent: oklch(99% 0 0);
+
+  --color-status-success: oklch(55% 0.17 160);
+  --color-status-warning: oklch(70% 0.17 85);
+  --color-status-error:   oklch(55% 0.22 25);
+  --color-status-info:    oklch(55% 0.22 270);
+
+  /* Node types — L=55% C=0.17 */
+  --color-node-input:     oklch(55% 0.17 270);
+  --color-node-prompt:    oklch(55% 0.17 300);
+  --color-node-action:    oklch(55% 0.17 200);
+  --color-node-condition: oklch(55% 0.17 85);
+  --color-node-transform: oklch(55% 0.17 160);
+  --color-node-output:    oklch(55% 0.17 30);
+
+  --shadow-card:   0 1px 3px oklch(15% 0.02 264 / 0.08), 0 1px 2px oklch(15% 0.02 264 / 0.06);
+  --shadow-card-lg:0 4px 16px oklch(15% 0.02 264 / 0.10), 0 1px 4px oklch(15% 0.02 264 / 0.08);
+  --shadow-focus:  0 0 0 3px color-mix(in oklch, var(--color-accent) 25%, transparent);
+
+  --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+html { color-scheme: light; }
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: "Inter", "Google Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root { min-height: 100vh; }
+
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border-default); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklch, var(--color-accent) 50%, var(--color-border-default));
+}
+
+/* ── Card ─────────────────────────────────────────────────────────── */
+.card, .glass-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out),
+              transform 0.25s var(--ease-out);
+}
+
+.card:hover, .glass-card:hover {
+  border-color: color-mix(in oklch, var(--color-accent) 35%, var(--color-border-default));
+  box-shadow: var(--shadow-card-lg);
+  transform: translateY(-1px);
+}
+
+/* ── Button ───────────────────────────────────────────────────────── */
+.btn-electric {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: background 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out),
+              transform 0.15s var(--ease-out);
+}
+
+.btn-electric:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+  box-shadow: 0 2px 8px var(--color-accent-glow);
+  transform: translateY(-1px);
+}
+
+.btn-electric:active:not(:disabled) { transform: translateY(0); box-shadow: none; }
+.btn-electric:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Input ────────────────────────────────────────────────────────── */
+.input-electric {
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border-default);
+  border-radius: 0.5rem;
+  color: var(--color-text-primary);
+  transition: border-color 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
+}
+
+.input-electric:focus { outline: none; border-color: var(--color-border-focus); box-shadow: var(--shadow-focus); }
+.input-electric::placeholder { color: var(--color-text-muted); }
+
+/* ── Text gradient ────────────────────────────────────────────────── */
+.text-gradient-blue {
+  background: linear-gradient(135deg, var(--color-accent),
+    color-mix(in oklch, var(--color-accent) 60%, oklch(75% 0.17 200)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glow dot ─────────────────────────────────────────────────────── */
+.glow-dot { box-shadow: 0 0 5px currentColor; }
+
+/* ── Table ────────────────────────────────────────────────────────── */
+.table-electric { width: 100%; }
+.table-electric thead tr { border-bottom: 1px solid var(--color-border-default); }
+.table-electric thead th {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.75rem 1rem;
+}
+.table-electric tbody tr {
+  border-bottom: 1px solid var(--color-border-subtle);
+  transition: background 0.15s var(--ease-out);
+}
+.table-electric tbody tr:hover { background: var(--color-accent-subtle); }
+
+/* ── Modal backdrop ───────────────────────────────────────────────── */
+.modal-backdrop { background: var(--color-bg-overlay); backdrop-filter: blur(6px); }
+
+/* ── Sidebar separator ────────────────────────────────────────────── */
+.sidebar-glow-line {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(180deg, transparent,
+    color-mix(in oklch, var(--color-accent) 35%, transparent), transparent);
+}
+
+/* ── Progress bar ─────────────────────────────────────────────────── */
+.progress-bar-animated { position: relative; overflow: hidden; }
+.progress-bar-animated::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, oklch(100% 0 0 / 0.35), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+
+/* ── Keyframes ────────────────────────────────────────────────────── */
+@keyframes fadeIn      { from { opacity:0; transform:translateY(6px);  } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeInScale { from { opacity:0; transform:scale(0.96);      } to { opacity:1; transform:scale(1);      } }
+@keyframes slideInLeft { from { opacity:0; transform:translateX(-14px);} to { opacity:1; transform:translateX(0); } }
+@keyframes slideInRight{ from { opacity:0; transform:translateX(14px); } to { opacity:1; transform:translateX(0); } }
+@keyframes slideInUp   { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+@keyframes float       { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
+@keyframes shimmer     { 0% { background-position:-200% 0; } 100% { background-position:200% 0; } }
+@keyframes pulse-glow  {
+  0%,100% { box-shadow: 0 0 6px var(--color-accent-glow); }
+  50%     { box-shadow: 0 0 18px color-mix(in oklch, var(--color-accent) 50%, transparent); }
+}
+@keyframes borderGlow  {
+  0%,100% { border-color: color-mix(in oklch, var(--color-accent) 20%, var(--color-border-default)); }
+  50%     { border-color: color-mix(in oklch, var(--color-accent) 55%, var(--color-border-default)); }
+}
+
+/* ── Animation utilities ──────────────────────────────────────────── */
+.animate-fade-in        { animation: fadeIn       0.4s var(--ease-out) both; }
+.animate-fade-in-scale  { animation: fadeInScale  0.25s var(--ease-out) both; }
+.animate-slide-in-left  { animation: slideInLeft  0.4s var(--ease-out) both; }
+.animate-slide-in-right { animation: slideInRight 0.4s var(--ease-out) both; }
+.animate-slide-in-up    { animation: slideInUp    0.4s var(--ease-out) both; }
+.animate-float          { animation: float        3s   var(--ease-out) infinite; }
+.animate-pulse-glow     { animation: pulse-glow   2.5s var(--ease-out) infinite; }
+.animate-border-glow    { animation: borderGlow   3s   var(--ease-out) infinite; }
+
+.stagger-children > *:nth-child(1)  { animation-delay:   0ms; }
+.stagger-children > *:nth-child(2)  { animation-delay:  60ms; }
+.stagger-children > *:nth-child(3)  { animation-delay: 120ms; }
+.stagger-children > *:nth-child(4)  { animation-delay: 180ms; }
+.stagger-children > *:nth-child(5)  { animation-delay: 240ms; }
+.stagger-children > *:nth-child(6)  { animation-delay: 300ms; }
+.stagger-children > *:nth-child(7)  { animation-delay: 360ms; }
+.stagger-children > *:nth-child(8)  { animation-delay: 420ms; }
+.stagger-children > *:nth-child(9)  { animation-delay: 480ms; }
+.stagger-children > *:nth-child(10) { animation-delay: 540ms; }
+
+/* ── Dark mode ────────────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-primary:     oklch(12% 0.01  264);
+    --color-bg-secondary:   oklch(15% 0.012 264);
+    --color-bg-card:        oklch(17% 0.015 264);
+    --color-bg-card-hover:  oklch(20% 0.018 264);
+    --color-bg-input:       oklch(14% 0.012 264);
+    --color-bg-overlay:     oklch(8%  0.02  264 / 0.75);
+    --color-border-default: oklch(28% 0.02  264);
+    --color-border-subtle:  oklch(22% 0.015 264);
+    --color-accent:         oklch(65% 0.20  270);
+    --color-accent-hover:   oklch(70% 0.20  270);
+    --color-accent-subtle:  oklch(20% 0.05  270);
+    --color-accent-glow:    oklch(65% 0.20  270 / 0.25);
+    --color-text-primary:   oklch(92% 0.008 264);
+    --color-text-secondary: oklch(65% 0.012 264);
+    --color-text-muted:     oklch(48% 0.01  264);
+    --shadow-card:    0 1px 3px oklch(5% 0 0 / 0.30), 0 1px 2px oklch(5% 0 0 / 0.20);
+    --shadow-card-lg: 0 4px 16px oklch(5% 0 0 / 0.40), 0 1px 4px oklch(5% 0 0 / 0.25);
+  }
+  html { color-scheme: dark; }
+}

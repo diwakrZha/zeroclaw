@@ -1,10 +1,8 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 
-// Build-only config. The web dashboard is served by the Rust gateway
-// via rust-embed. Run `npm run build` then `cargo build` to update.
 export default defineConfig({
   base: "/_app/",
   plugins: [react(), tailwindcss()],
@@ -15,5 +13,11 @@ export default defineConfig({
   },
   build: {
     outDir: "dist",
+  },
+  test: {
+    environment: "jsdom",
+    globals: true,
+    setupFiles: ["./src/piple/test-setup.ts"],
+    include: ["src/piple/**/*.test.{ts,tsx}"],
   },
 });

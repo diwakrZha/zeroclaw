@@ -241,9 +241,9 @@ export default function Logs() {
             const { event } = entry;
             const badge = eventTypeBadgeColor(event.type);
             const detail =
-              event.message ??
-              event.content ??
-              event.data ??
+              event['message'] ??
+              event['content'] ??
+              event['data'] ??
               JSON.stringify(
                 Object.fromEntries(
                   Object.entries(event).filter(
